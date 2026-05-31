@@ -56,6 +56,12 @@
     <Compile Include="Memento\TextDocumentMemento.cs" />
     <Compile Include="Memento\TextEditor.cs" />
     <Compile Include="Memento\TextHistory.cs" />
+    <Compile Include="Observer\ClickEventListener.cs" />
+    <Compile Include="Observer\IEventListener.cs" />
+    <Compile Include="Observer\LightElementNode.cs" />
+    <Compile Include="Observer\LightNode.cs" />
+    <Compile Include="Observer\LightTextNode.cs" />
+    <Compile Include="Observer\MouseoverEventListener.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -63,7 +69,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Observer\" />
     <Folder Include="Strategy\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

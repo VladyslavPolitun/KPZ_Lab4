@@ -1,6 +1,7 @@
 ﻿using KPZ_Lab4.ChainOfResponsibility;
 using KPZ_Lab4.Mediator;
 using KPZ_Lab4.Memento;
+using KPZ_Lab4.Observer;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -91,6 +92,28 @@ namespace KPZ_Lab4
 
             editor.Restore(history.Undo());
             Console.WriteLine("After second undo: " + editor.GetContent());
+
+            Console.WriteLine();
+            Console.WriteLine("===== OBSERVER =====");
+
+            LightElementNode button =
+                new LightElementNode("button");
+
+            button.AddChild(
+                new LightTextNode("Click me"));
+
+            button.AddEventListener(
+                "click",
+                new ClickEventListener());
+
+            button.AddEventListener(
+                "mouseover",
+                new MouseoverEventListener());
+
+            Console.WriteLine(button.OuterHTML());
+
+            button.TriggerEvent("click");
+            button.TriggerEvent("mouseover");
 
             Console.ReadKey();
         }
