@@ -1,6 +1,7 @@
 ﻿using KPZ_Lab4.ChainOfResponsibility;
 using KPZ_Lab4.Mediator;
 using KPZ_Lab4.Memento;
+using KPZ_Lab4.Strategy;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -91,6 +92,20 @@ namespace KPZ_Lab4
 
             editor.Restore(history.Undo());
             Console.WriteLine("After second undo: " + editor.GetContent());
+
+            Console.WriteLine();
+            Console.WriteLine("===== STRATEGY =====");
+
+            LightImageNode localImage = new LightImageNode(
+                "C:/images/photo.png",
+                new FileImageLoadingStrategy());
+
+            LightImageNode networkImage = new LightImageNode(
+                "https://example.com/image.png",
+                new NetworkImageLoadingStrategy());
+
+            localImage.Display();
+            networkImage.Display();
 
             Console.ReadKey();
         }
